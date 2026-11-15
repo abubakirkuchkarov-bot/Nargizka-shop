@@ -188,7 +188,7 @@
     const text = $('.manifesto__text', app);
     if (text && Split) {
       afterFonts(text, () => {
-        const s = Split.create(text, { type: 'words' });
+        const s = Split.create(text, { type: 'words', aria: 'hidden' });
         gsap.fromTo(s.words, { opacity: 0.12 }, {
           opacity: 1, stagger: 0.1, ease: 'none',
           scrollTrigger: { trigger: text, start: 'top 82%', end: 'bottom 45%', scrub: true },

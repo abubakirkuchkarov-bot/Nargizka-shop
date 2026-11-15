@@ -21,7 +21,7 @@ function cp(src, dest) {
 function syncTo(dest) {
   fs.rmSync(dest, { recursive: true, force: true });
   fs.mkdirSync(dest, { recursive: true });
-  for (const name of ['index.html', 'admin', 'css', 'js', 'assets']) {
+  for (const name of ['index.html', 'robots.txt', 'sitemap.xml', 'admin', 'css', 'js', 'assets']) {
     const src = path.join(root, name);
     if (!fs.existsSync(src)) continue;
     cp(src, path.join(dest, name));

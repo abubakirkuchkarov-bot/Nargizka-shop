@@ -983,12 +983,12 @@
 
     const all = NS.visibleProducts();
     $('#mega').innerHTML = `<div class="container mega__inner">
-      <div class="mega__list"><h5>${t('nav.categories')}</h5>
+      <div class="mega__list"><p class="nav-head">${t('nav.categories')}</p>
         <a href="#/catalog">${t('nav.all')}</a>
         ${NS.CATEGORIES.map((c) => `<a href="#/catalog?cat=${c.id}">${catName(c.id)}</a>`).join('')}
         <a href="#/catalog?sale=1" style="color:var(--sale)">${t('nav.sale')}</a>
       </div>
-      <div><h5>${t('nav.popular')}</h5><div class="mega__tiles">
+      <div><p class="nav-head">${t('nav.popular')}</p><div class="mega__tiles">
         ${['evening', 'cocktail', 'wedding', 'summer'].map((id) => {
           const p = all.find((x) => x.category === id);
           return p ? `<a href="#/catalog?cat=${id}" class="mega__tile"><img src="${NS.image(p, 0)}" alt=""><span>${catName(id)}</span></a>` : '';
@@ -1000,9 +1000,9 @@
       <a href="#/catalog?sort=new">${t('nav.new')} <span>›</span></a>
       <a href="#/catalog?sale=1" style="color:var(--sale)">${t('nav.sale')} <span>›</span></a>
       <a href="#/catalog">${t('nav.all')} <span>›</span></a>
-      <h5>${t('nav.categories')}</h5>
+      <p class="nav-head">${t('nav.categories')}</p>
       ${NS.CATEGORIES.map((c) => `<a href="#/catalog?cat=${c.id}">${catName(c.id)} <span>›</span></a>`).join('')}
-      <h5>${t('nav.account')}</h5>
+      <p class="nav-head">${t('nav.account')}</p>
       <a href="#/wishlist">${t('nav.wish')} <span>›</span></a>`;
 
     applyBrand();
