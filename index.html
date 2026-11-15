@@ -58,8 +58,8 @@
       </a>
 
       <div class="header__actions">
-        <button class="lang-switch" id="langBtn" type="button" aria-label="Language / Til"></button>
-        <button class="cur-switch" id="curBtn" type="button" aria-label="Валюта цен" data-i18n-aria="currency.label"></button>
+        <button class="lang-switch" id="langBtn" type="button" aria-label="Language / Til"><b class="is-on">РУС</b><i>/</i><b>UZB</b></button>
+        <button class="cur-switch" id="curBtn" type="button" aria-label="Валюта цен" data-i18n-aria="currency.label"><b class="is-on">СУМ</b><i>/</i><b>USD</b></button>
         <button class="icon-btn" id="searchBtn" aria-label="Поиск" data-i18n-aria="nav.search">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
         </button>
@@ -79,7 +79,7 @@
     <div class="container">
       <div class="search__bar">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        <input type="search" id="searchInput" placeholder="Найти платье: «шёлк», «вечернее», «Аврора»…" autocomplete="off">
+        <input type="search" id="searchInput" aria-label="Поиск" placeholder="Найти платье: «шёлк», «вечернее», «Аврора»…" autocomplete="off">
         <button class="link-btn" id="searchClose"><span data-i18n="nav.close">Закрыть</span></button>
       </div>
       <div class="search__results" id="searchResults"></div>

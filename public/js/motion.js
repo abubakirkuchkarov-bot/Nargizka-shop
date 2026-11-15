@@ -78,7 +78,8 @@
       .to('.preloader__inner', { yPercent: -40, autoAlpha: 0, duration: 0.7, ease: 'power3.in' }, 2.05)
       .to(count, { autoAlpha: 0, duration: 0.4 }, 2.05)
       .to(preloader, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.15, ease: 'expo.inOut' }, 2.4)
-      .add(resolve, 2.65);
+      .add(resolve, 2.65)
+      .timeScale(2.4); // заставка ~1.5 с вместо 3.6 с
   });
 
   /* ---------- per-page choreography ---------- */

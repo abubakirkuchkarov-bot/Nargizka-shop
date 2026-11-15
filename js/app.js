@@ -405,7 +405,7 @@
       ${bridal.length ? `
       <section class="section"><div class="container">
         <div class="split">
-          <a href="#/catalog?cat=wedding" class="split__media" data-cursor="Bridal">${bridal.map((p) => `<div class="split__frame"><img src="${NS.image(p, 0)}" alt=""></div>`).join('')}</a>
+          <a href="#/catalog?cat=wedding" class="split__media" data-cursor="Bridal" aria-label="Bridal">${bridal.map((p) => `<div class="split__frame"><img src="${NS.image(p, 0)}" alt=""></div>`).join('')}</a>
           <div class="split__text">
             <div class="section__kicker">${t('home.bridalKicker')}</div>
             <h2>${t('home.bridalTitle')}</h2>

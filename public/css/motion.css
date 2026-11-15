@@ -1,7 +1,7 @@
 /* Nargizka Shop - motion layer (GSAP). Pure ASCII. */
 
 /* ---------- intro ---------- */
-.preloader { position: fixed; inset: 0; z-index: 1000; background: #0b0a0a; color: #f1e6c8; display: grid; place-items: center; animation: nsHide .6s 6s forwards; }
+.preloader { position: fixed; inset: 0; z-index: 1000; background: #0b0a0a; color: #f1e6c8; display: grid; place-items: center; animation: nsHide .4s 2.5s forwards; }
 .no-intro .preloader { display: none; }
 .preloader__inner { display: grid; justify-items: center; gap: 14px; }
 .preloader__logo { width: 112px; height: 112px; margin-bottom: 10px; }

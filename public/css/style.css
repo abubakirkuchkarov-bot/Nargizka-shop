@@ -8,6 +8,7 @@
   --muted: #706a62;
   --gold: #b8913f;
   --gold-2: #d6b25e;
+  --gold-text: #7a5c16; /* золото для мелкого текста на светлом фоне (контраст 4.5:1) */
   --sale: #b3141f;
   --ok: #1d7a4f;
   --radius: 4px;
@@ -41,6 +42,8 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .announce__item.is-out { opacity: 0; transform: translateY(-100%); }
 
 /* ---------- header ---------- */
+/* место под страницу до загрузки данных — подвал не «прыгает» вниз (CLS) */
+#app { min-height: 100vh; min-height: 100svh; }
 .header { position: sticky; top: 0; z-index: 50; background: rgba(250, 247, 242, .94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); transition: background .45s, color .45s, border-color .45s, transform .6s var(--ease-lux); }
 .header .mega { color: var(--ink); }
 .header.is-hidden { transform: translateY(-100%); }
@@ -175,7 +178,7 @@ body[data-page="home"] .header.is-top .nav__drop:hover { color: #fff; }
 .coll__media img { width: 100%; height: 100%; object-fit: cover; scale: 1.1; transition: scale 1.2s var(--ease-lux); }
 .coll:hover .coll__media img { scale: 1.17; }
 .coll__meta { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: baseline; margin-top: 20px; }
-.coll__num { grid-row: span 2; font-size: 12px; letter-spacing: .2em; color: var(--gold); }
+.coll__num { grid-row: span 2; font-size: 12px; letter-spacing: .2em; color: var(--gold-text); }
 .coll__meta b { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.1; }
 .coll__meta span:last-child { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 
@@ -197,7 +200,8 @@ body[data-page="home"] .header.is-top .nav__drop:hover { color: #fff; }
 .section--tight { padding: 48px 0; }
 .section--paper { background: var(--paper); }
 .section__head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
-.section__kicker { font-size: 11.5px; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.section__kicker { font-size: 11.5px; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 8px; }
+.split__text .section__kicker { color: var(--gold-2); }
 .section__title { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4vw, 56px); line-height: 1.1; }
 
 .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
@@ -542,8 +546,8 @@ textarea.input { height: auto; padding: 14px 16px; resize: vertical; min-height:
 /* ---------- currency / language switch ---------- */
 .cur-switch { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 12px; margin-right: 6px; border: 1px solid rgba(140, 120, 80, .45); border-radius: 20px; font-size: 11px; letter-spacing: .12em; font-weight: 600; align-self: center; transition: border-color .2s, background .2s; }
 .cur-switch:hover { border-color: var(--gold); background: rgba(184, 145, 63, .08); }
-.cur-switch b { opacity: .45; font-weight: 600; transition: opacity .2s, color .2s; }
-.cur-switch b.is-on { opacity: 1; color: var(--gold); }
+.cur-switch b { opacity: .7; font-weight: 600; transition: opacity .2s, color .2s; }
+.cur-switch b.is-on { opacity: 1; color: var(--gold-text); }
 .cur-switch i { font-style: normal; opacity: .35; }
 body[data-page="home"] .header.is-top .cur-switch { border-color: rgba(255, 255, 255, .35); }
 body[data-page="home"] .header.is-top .cur-switch b.is-on { color: var(--gold-2); }
@@ -554,8 +558,8 @@ body[data-page="home"] .header.is-top .cur-switch b.is-on { color: var(--gold-2)
 
 .lang-switch { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 12px; margin-right: 6px; border: 1px solid rgba(140, 120, 80, .45); border-radius: 20px; font-size: 11px; letter-spacing: .12em; font-weight: 600; align-self: center; transition: border-color .2s, background .2s; }
 .lang-switch:hover { border-color: var(--gold); background: rgba(184, 145, 63, .08); }
-.lang-switch b { opacity: .45; font-weight: 600; transition: opacity .2s, color .2s; }
-.lang-switch b.is-on { opacity: 1; color: var(--gold); }
+.lang-switch b { opacity: .7; font-weight: 600; transition: opacity .2s, color .2s; }
+.lang-switch b.is-on { opacity: 1; color: var(--gold-text); }
 .lang-switch i { font-style: normal; opacity: .35; }
 body[data-page="home"] .header.is-top .lang-switch { border-color: rgba(255, 255, 255, .35); color: #fff; }
 body[data-page="home"] .header.is-top .lang-switch b { opacity: .55; color: #fff; }

@@ -802,7 +802,8 @@ async function api(req, res, route) {
     return send(res, dbOk && initialized ? 200 : 503, { ok: dbOk && initialized, storage: Store.storageKind(), db: dbOk, initialized });
   }
   if (req.method === 'GET' && route === '/api/db') {
-    return readData(['products', 'settings'], () => send(res, 200, publicDB()));
+    // витрина одинакова для всех: кэш на CDN Vercel 10 с (+60 с отдаём старую копию, пока обновляется)
+    return readData(['products', 'settings'], () => send(res, 200, publicDB(), { 'Vercel-CDN-Cache-Control': 'max-age=10, stale-while-revalidate=60' }));
   }
   if (req.method === 'POST' && route === '/api/promo') {
     await limit('promo:' + ip, 30, 10 * 60000, 'Слишком много попыток ввода промокода. Подождите 10 минут.');
